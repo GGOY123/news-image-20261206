@@ -241,11 +241,11 @@ def art_knesset(draw, x, y, w, h):
         cx = x + int(w * (.22 + .14 * i))
         draw.rectangle([cx, base - int(h * .26), cx + int(w * .05), base],
                        fill=MIDNIGHT)
-    # seat bar: 48 filled toward 61 of 120 (numbers live in the text)
+    # seat bar: 47 filled toward 61 of 120 (numbers live in the text)
     bx, bw, by = x + int(w * .08), int(w * .84), y + int(h * .84)
     draw.rectangle([bx, by, bx + bw, by + int(h * .10)], fill=WHITE,
                    outline=BLACK, width=2 * SCALE)
-    draw.rectangle([bx, by, bx + int(bw * 48 / 120), by + int(h * .10)],
+    draw.rectangle([bx, by, bx + int(bw * 47 / 120), by + int(h * .10)],
                    fill=CRIMSON)
     mx = bx + int(bw * 61 / 120)
     draw.line([mx, by - int(h * .05), mx, by + int(h * .15)],
@@ -357,21 +357,33 @@ def art_capitol(draw, x, y, w, h):
 
 
 def art_tents(draw, x, y, w, h):
-    _bg(draw, x, y, w, h, (190, 205, 220))
-    water = y + int(h * .64)
-    draw.rectangle([x, water, x + w, y + h], fill=SEA)
-    for i, frac in enumerate((.06, .36, .66)):
-        tx = x + int(w * frac)
-        draw.polygon([(tx, water), (tx + int(w * .14), water - int(h * .48)),
-                      (tx + int(w * .28), water)], fill=WHITE,
-                     outline=BLACK, width=2 * SCALE)
-        draw.polygon([(tx + int(w * .11), water),
-                      (tx + int(w * .14), water - int(h * .22)),
-                      (tx + int(w * .17), water)], fill=BLACK)
-    for i in range(7):
-        rx = x + int(w * (.06 + .14 * i))
-        draw.line([rx, y + int(h * .06), rx - int(w * .03), y + int(h * .24)],
-                  fill=MIDNIGHT, width=2 * SCALE)
+    # Gaza City apartment block struck before dawn (Hamas chief strike)
+    _bg(draw, x, y, w, h, (52, 58, 78))
+    bx, by = x + int(w * .22), y + int(h * .10)
+    draw.rectangle([bx, by, bx + int(w * .40), y + int(h * .94)],
+                   fill=(232, 222, 200), outline=BLACK, width=2 * SCALE)
+    for r in range(4):
+        for c in range(3):
+            wx = bx + int(w * (.05 + .12 * c))
+            wy = by + int(h * (.08 + .20 * r))
+            draw.rectangle([wx, wy, wx + int(w * .07), wy + int(h * .11)],
+                           fill=MIDNIGHT)
+    fx, fy = bx + int(w * .20), by + int(h * .30)
+    draw.polygon([(fx - int(w * .10), fy + int(h * .16)),
+                  (fx, fy - int(h * .20)),
+                  (fx + int(w * .10), fy + int(h * .16))], fill=RUST)
+    draw.polygon([(fx - int(w * .05), fy + int(h * .16)),
+                  (fx, fy - int(h * .08)),
+                  (fx + int(w * .05), fy + int(h * .16))], fill=AMBER)
+    for s in range(3):
+        sx = fx + int(w * .04 * s)
+        sy = fy - int(h * (.26 + .08 * s))
+        r = int(h * (.07 + .02 * s))
+        draw.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(150, 150, 155))
+    draw.line([x + int(w * .06), y + int(h * .06), fx, fy],
+              fill=AMBER, width=3 * SCALE)
+    draw.text((x + int(w * .68), y + int(h * .62)), "5th CHIEF",
+              font=face(F_SANS_BOLD, 11), fill=WHITE)
 
 
 def art_cyber(draw, x, y, w, h):
@@ -386,28 +398,40 @@ def art_cyber(draw, x, y, w, h):
                   (sx + int(w * .10), sy + int(h * .14)),
                   (sx, sy + int(h * .22)), (sx - int(w * .10), sy + int(h * .14)),
                   (sx - int(w * .13), sy - int(h * .11))], fill=CRIMSON)
-    draw.text((sx - 7 * SCALE, sy - 9 * SCALE), "AI",
+    draw.text((sx - 12 * SCALE, sy - 9 * SCALE), "MI6",
               font=face(F_SANS_BOLD, 14), fill=WHITE)
 
 
 def art_quake(draw, x, y, w, h):
-    _bg(draw, x, y, w, h, (250, 226, 190))
-    bx, by = x + int(w * .08), y + int(h * .08)
-    draw.rectangle([bx, by, bx + int(w * .36), y + int(h * .92)],
-                   fill=(232, 222, 200), outline=BLACK, width=2 * SCALE)
-    draw.line([bx + int(w * .18), by, bx + int(w * .10), by + int(h * .26),
-               bx + int(w * .22), by + int(h * .48),
-               bx + int(w * .12), by + int(h * .74)],
-              fill=CRIMSON, width=4 * SCALE)
-    ty = y + int(h * .58)
-    draw.rectangle([x + int(w * .56), ty, x + int(w * .96),
-                    ty + int(h * .22)], fill=MIDNIGHT)
-    draw.rectangle([x + int(w * .60), ty + int(h * .05),
-                    x + int(w * .72), ty + int(h * .13)], fill=SKY)
-    draw.rectangle([x + int(w * .76), ty + int(h * .05),
-                    x + int(w * .88), ty + int(h * .13)], fill=SKY)
-    draw.text((x + int(w * .58), y + int(h * .10)), "5.7",
-              font=face(F_SANS_BOLD, 20), fill=CRIMSON)
+    # Coast-guard vessel drives off a fishing boat near the Senkakus
+    _bg(draw, x, y, w, h, SKY)
+    sea = y + int(h * .56)
+    draw.rectangle([x, sea, x + w, y + h], fill=SEA)
+    draw.polygon([(x + int(w * .62), sea), (x + int(w * .76), sea - int(h * .30)),
+                  (x + int(w * .90), sea)], fill=(120, 110, 88))
+    bx, by = x + int(w * .10), sea - int(h * .10)
+    draw.polygon([(bx, by), (bx + int(w * .34), by),
+                  (bx + int(w * .28), by + int(h * .16)),
+                  (bx + int(w * .06), by + int(h * .16))], fill=WHITE,
+                 outline=BLACK, width=2 * SCALE)
+    draw.rectangle([bx + int(w * .10), by - int(h * .14),
+                    bx + int(w * .22), by], fill=MIDNIGHT)
+    draw.rectangle([bx + int(w * .02), by + int(h * .02),
+                    bx + int(w * .32), by + int(h * .06)], fill=CRIMSON)
+    fx, fy = x + int(w * .54), sea - int(h * .04)
+    draw.polygon([(fx, fy), (fx + int(w * .20), fy),
+                  (fx + int(w * .16), fy + int(h * .12)),
+                  (fx + int(w * .04), fy + int(h * .12))], fill=AMBER,
+                 outline=BLACK, width=2 * SCALE)
+    draw.line([fx + int(w * .10), fy, fx + int(w * .10), fy - int(h * .20)],
+              fill=BLACK, width=2 * SCALE)
+    for i in range(3):
+        wy = sea + int(h * (.14 + .10 * i))
+        draw.arc([x + int(w * (.06 + .26 * i)), wy,
+                  x + int(w * (.30 + .26 * i)), wy + int(h * .14)],
+                 start=0, end=180, fill=WHITE, width=2 * SCALE)
+    draw.text((x + int(w * .06), y + int(h * .06)), "SENKAKU",
+              font=face(F_SANS_BOLD, 12), fill=MIDNIGHT)
 
 
 def art_india(draw, x, y, w, h):
@@ -420,19 +444,16 @@ def art_india(draw, x, y, w, h):
                   x + int(w * .28), y + int(h * .41)], outline=MIDNIGHT,
                  width=2 * SCALE)
     draw.rectangle([x + int(w * .58), y + int(h * .10),
-                    x + int(w * .94), y + int(h * .58)], fill=WHITE,
+                    x + int(w * .94), y + int(h * .58)], fill=MIDNIGHT,
                    outline=BLACK, width=1 * SCALE)
-    draw.rectangle([x + int(w * .58), y + int(h * .10),
-                    x + int(w * .67), y + int(h * .58)], fill=CRIMSON)
-    draw.rectangle([x + int(w * .85), y + int(h * .10),
-                    x + int(w * .94), y + int(h * .58)], fill=CRIMSON)
-    draw.polygon([(x + int(w * .76), y + int(h * .24)),
-                  (x + int(w * .80), y + int(h * .36)),
-                  (x + int(w * .72), y + int(h * .36))], fill=CRIMSON)
+    draw.text((x + int(w * .62), y + int(h * .22)), "DGP/IGP",
+              font=face(F_SANS_BOLD, 12), fill=WHITE)
+    draw.text((x + int(w * .62), y + int(h * .40)), "TIRUPATI",
+              font=face(F_SANS_BOLD, 10), fill=AMBER)
     draw.rectangle([x + int(w * .26), y + int(h * .68),
                     x + int(w * .74), y + int(h * .90)], fill=MIDNIGHT)
-    draw.text((x + int(w * .38), y + int(h * .71)), "TRADE",
-              font=face(F_SANS_BOLD, 13), fill=WHITE)
+    draw.text((x + int(w * .34), y + int(h * .71)), "AMBEDKAR",
+              font=face(F_SANS_BOLD, 12), fill=WHITE)
 
 
 def art_satellite(draw, x, y, w, h):
@@ -458,80 +479,120 @@ def art_satellite(draw, x, y, w, h):
 
 
 def art_bali(draw, x, y, w, h):
-    _bg(draw, x, y, w, h, (250, 226, 190))
-    gy = y + int(h * .92)
-    draw.polygon([(x + int(w * .08), gy), (x + int(w * .08), y + int(h * .28)),
-                  (x + int(w * .30), y + int(h * .08)),
-                  (x + int(w * .30), gy)], fill=(120, 90, 60))
-    draw.polygon([(x + int(w * .70), gy), (x + int(w * .70), y + int(h * .08)),
-                  (x + int(w * .92), y + int(h * .28)),
-                  (x + int(w * .92), gy)], fill=(120, 90, 60))
-    for i, bh in enumerate((.24, .42, .60)):
-        bx = x + int(w * (.40 + .09 * i))
-        draw.rectangle([bx, gy - int(h * bh), bx + int(w * .07), gy],
-                       fill=LEAF)
-    draw.text((x + int(w * .40), y + int(h * .06)), "$194B",
-              font=face(F_SANS_BOLD, 16), fill=MIDNIGHT)
+    # Corgi in a Christmas jumper (London parade for the late Queen)
+    _bg(draw, x, y, w, h, SKY)
+    gy = y + int(h * .88)
+    draw.rectangle([x, gy, x + w, y + h], fill=LEAF)
+    cx, cy = x + int(w * .30), gy - int(h * .34)
+    draw.ellipse([cx, cy, cx + int(w * .44), cy + int(h * .30)],
+                 fill=RUST, outline=BLACK, width=2 * SCALE)
+    draw.rectangle([cx + int(w * .12), cy + int(h * .04),
+                    cx + int(w * .32), cy + int(h * .26)], fill=CRIMSON)
+    hx, hy = cx + int(w * .38), cy - int(h * .10)
+    draw.ellipse([hx, hy, hx + int(w * .22), hy + int(h * .28)],
+                 fill=RUST, outline=BLACK, width=2 * SCALE)
+    draw.polygon([(hx + int(w * .02), hy + int(h * .06)),
+                  (hx + int(w * .06), hy - int(h * .12)),
+                  (hx + int(w * .10), hy + int(h * .06))], fill=RUST,
+                 outline=BLACK, width=1 * SCALE)
+    draw.polygon([(hx + int(w * .12), hy + int(h * .06)),
+                  (hx + int(w * .16), hy - int(h * .12)),
+                  (hx + int(w * .20), hy + int(h * .06))], fill=RUST,
+                 outline=BLACK, width=1 * SCALE)
+    draw.ellipse([hx + int(w * .14), hy + int(h * .10),
+                  hx + int(w * .17), hy + int(h * .16)], fill=BLACK)
+    draw.ellipse([hx + int(w * .19), hy + int(h * .18),
+                  hx + int(w * .22), hy + int(h * .22)], fill=BLACK)
+    for lx in (.06, .34):
+        draw.rectangle([cx + int(w * lx), cy + int(h * .28),
+                        cx + int(w * lx) + int(w * .06), gy],
+                       fill=RUST, outline=BLACK, width=1 * SCALE)
+    draw.text((x + int(w * .06), y + int(h * .06)), "150 CORGIS",
+              font=face(F_SANS_BOLD, 12), fill=MIDNIGHT)
 
 
 def art_vial(draw, x, y, w, h):
+    # G20 summit table: two African flags invited, one seat empty
     _bg(draw, x, y, w, h, SKY)
-    vx, vy = x + int(w * .24), y + int(h * .18)
-    draw.rectangle([vx, vy, vx + int(w * .22), vy + int(h * .72)],
-                   fill=WHITE, outline=BLACK, width=2 * SCALE)
-    draw.rectangle([vx + int(w * .03), vy + int(h * .32),
-                    vx + int(w * .19), vy + int(h * .66)], fill=LAGOON)
-    draw.rectangle([vx + int(w * .05), vy - int(h * .10),
-                    vx + int(w * .17), vy], fill=BLACK)
-    sx, sy = x + int(w * .60), y + int(h * .14)
-    draw.line([sx, sy, sx + int(w * .18), sy + int(h * .40)],
-              fill=BLACK, width=5 * SCALE)
-    draw.line([sx + int(w * .18), sy + int(h * .40),
-               sx + int(w * .27), sy + int(h * .58)],
-              fill=SLATE, width=2 * SCALE)
-    draw.rectangle([sx - int(w * .03), sy - int(h * .06),
-                    sx + int(w * .07), sy + int(h * .02)], fill=CRIMSON)
+    draw.text((x + int(w * .36), y + int(h * .04)), "G20 MIAMI",
+              font=face(F_SANS_BOLD, 13), fill=MIDNIGHT)
+    ty = y + int(h * .66)
+    draw.rectangle([x + int(w * .08), ty, x + int(w * .92),
+                    ty + int(h * .12)], fill=MIDNIGHT)
+    for i, col in enumerate((LEAF, CRIMSON, SLATE)):
+        fx = x + int(w * (.16 + .28 * i))
+        draw.line([fx, ty, fx, ty - int(h * .24)], fill=BLACK,
+                  width=2 * SCALE)
+        draw.rectangle([fx, ty - int(h * .24), fx + int(w * .16),
+                        ty - int(h * .14)], fill=col,
+                       outline=BLACK, width=1 * SCALE)
+    ex = x + int(w * .72)
+    draw.line([ex - int(w * .05), ty - int(h * .28),
+               ex + int(w * .21), ty - int(h * .10)],
+              fill=CRIMSON, width=4 * SCALE)
+    draw.line([ex - int(w * .05), ty - int(h * .10),
+               ex + int(w * .21), ty - int(h * .28)],
+              fill=CRIMSON, width=4 * SCALE)
+    draw.text((x + int(w * .30), ty + int(h * .18)), "NG  KE  ZA?",
+              font=face(F_SANS_BOLD, 11), fill=BLACK)
 
 
 def art_flood(draw, x, y, w, h):
-    _bg(draw, x, y, w, h, (190, 205, 220))
-    water = y + int(h * .60)
-    draw.rectangle([x, water, x + w, y + h], fill=SEA)
-    tx = x + int(w * .30)
-    draw.polygon([(tx, water), (tx + int(w * .20), water - int(h * .48)),
-                  (tx + int(w * .40), water)], fill=WHITE,
+    # Cargo plane destroyed at Nyala airport
+    _bg(draw, x, y, w, h, (250, 226, 190))
+    gy = y + int(h * .80)
+    draw.rectangle([x, gy, x + w, y + h], fill=(150, 140, 110))
+    px, py = x + int(w * .14), gy - int(h * .30)
+    draw.rectangle([px, py, px + int(w * .58), py + int(h * .16)],
+                   fill=WHITE, outline=BLACK, width=2 * SCALE)
+    draw.polygon([(px + int(w * .58), py), (px + int(w * .72), py + int(h * .08)),
+                  (px + int(w * .58), py + int(h * .16))], fill=WHITE,
                  outline=BLACK, width=2 * SCALE)
-    cx, cy = tx + int(w * .20), water - int(h * .18)
-    draw.rectangle([cx - 3 * SCALE, cy - int(h * .11),
-                    cx + 3 * SCALE, cy + int(h * .11)], fill=CRIMSON)
-    draw.rectangle([cx - int(w * .06), cy - 3 * SCALE,
-                    cx + int(w * .06), cy + 3 * SCALE], fill=CRIMSON)
-    for i in range(3):
-        wy = water + int(h * (.12 + .11 * i))
-        draw.arc([x + int(w * (.06 + .24 * i)), wy,
-                  x + int(w * (.30 + .24 * i)), wy + int(h * .16)],
-                 start=0, end=180, fill=WHITE, width=2 * SCALE)
+    draw.polygon([(px + int(w * .04), py), (px - int(w * .02), py - int(h * .16)),
+                  (px + int(w * .12), py)], fill=MIDNIGHT)
+    draw.polygon([(px + int(w * .26), py + int(h * .16)),
+                  (px + int(w * .38), py + int(h * .34)),
+                  (px + int(w * .48), py + int(h * .16))], fill=MIDNIGHT)
+    fx, fy = px + int(w * .34), py
+    draw.polygon([(fx - int(w * .09), fy), (fx, fy - int(h * .30)),
+                  (fx + int(w * .09), fy)], fill=RUST)
+    draw.polygon([(fx - int(w * .04), fy), (fx, fy - int(h * .16)),
+                  (fx + int(w * .04), fy)], fill=AMBER)
+    for s in range(3):
+        sx = fx + int(w * .03 * s)
+        sy = fy - int(h * (.36 + .07 * s))
+        r = int(h * (.06 + .015 * s))
+        draw.ellipse([sx - r, sy - r, sx + r, sy + r], fill=(110, 110, 115))
+    draw.text((x + int(w * .62), y + int(h * .08)), "NYALA",
+              font=face(F_SANS_BOLD, 12), fill=CRIMSON)
 
 
 def art_mercosur(draw, x, y, w, h):
-    _bg(draw, x, y, w, h, SKY)
-    draw.rectangle([x + int(w * .05), y + int(h * .10),
-                    x + int(w * .42), y + int(h * .60)], fill=LEAF,
-                   outline=BLACK, width=1 * SCALE)
-    draw.ellipse([x + int(w * .16), y + int(h * .20),
-                  x + int(w * .31), y + int(h * .50)], fill=AMBER)
-    draw.rectangle([x + int(w * .58), y + int(h * .10),
-                    x + int(w * .95), y + int(h * .60)], fill=(120, 180, 230),
-                   outline=BLACK, width=1 * SCALE)
-    draw.rectangle([x + int(w * .58), y + int(h * .26),
-                    x + int(w * .95), y + int(h * .44)], fill=WHITE)
-    draw.line([x + int(w * .50), y + int(h * .08),
-               x + int(w * .47), y + int(h * .34),
-               x + int(w * .53), y + int(h * .52),
-               x + int(w * .50), y + int(h * .72)],
-              fill=CRIMSON, width=4 * SCALE)
-    draw.text((x + int(w * .40), y + int(h * .76)), "RIFT",
-              font=face(F_SANS_BOLD, 14), fill=CRIMSON)
+    # Machado convoy pelted with stones on pilgrimage route
+    _bg(draw, x, y, w, h, (250, 226, 190))
+    road = y + int(h * .74)
+    draw.rectangle([x, road, x + w, y + h], fill=(120, 110, 88))
+    for i, col in enumerate((AMBER, MIDNIGHT, CRIMSON)):
+        draw.rectangle([x + int(w * .06), y + int(h * (.08 + .13 * i)),
+                        x + int(w * .34), y + int(h * (.21 + .13 * i))],
+                       fill=col, outline=BLACK, width=1 * SCALE)
+    cx, cy = x + int(w * .42), road - int(h * .26)
+    draw.rectangle([cx, cy, cx + int(w * .42), cy + int(h * .18)],
+                   fill=WHITE, outline=BLACK, width=2 * SCALE)
+    draw.rectangle([cx + int(w * .08), cy - int(h * .12),
+                    cx + int(w * .30), cy], fill=WHITE,
+                   outline=BLACK, width=2 * SCALE)
+    for wx in (.08, .30):
+        draw.ellipse([cx + int(w * wx), cy + int(h * .16),
+                      cx + int(w * wx) + int(w * .09),
+                      cy + int(h * .16) + int(h * .11)], fill=BLACK)
+    for fx, fy in ((.52, .30), (.64, .20), (.74, .36), (.58, .44)):
+        sx, sy = x + int(w * fx), y + int(h * fy)
+        r = 4 * SCALE
+        draw.ellipse([sx - r, sy - r, sx + r, sy + r], fill=SLATE,
+                     outline=BLACK, width=1 * SCALE)
+    draw.text((x + int(w * .44), y + int(h * .06)), "CONVOY",
+              font=face(F_SANS_BOLD, 12), fill=CRIMSON)
 
 
 def art_shark(draw, x, y, w, h):
@@ -584,7 +645,7 @@ def icon_f1(draw, x, y, w, h):
         draw.ellipse([x + int(w * wx), cy - int(h * .04),
                       x + int(w * wx) + int(w * .13), cy + int(h * .16)],
                      fill=BLACK, outline=WHITE, width=2 * SCALE)
-    draw.text((x + int(w * .36), y + int(h * .10)), "P1 HADJAR",
+    draw.text((x + int(w * .30), y + int(h * .10)), "VERSTAPPEN P1",
               font=face(F_SANS_BOLD, 11), fill=WHITE)
 
 
@@ -603,148 +664,153 @@ def icon_chess(draw, x, y, w, h):
                   (kx + int(w * .24), ky + int(h * .44))], fill=BLACK)
     draw.rectangle([kx - int(w * .02), ky + int(h * .44),
                     kx + int(w * .26), ky + int(h * .54)], fill=BLACK)
-    draw.text((x + int(w * .08), y + int(h * .12)), "5.5-3.5",
+    draw.text((x + int(w * .08), y + int(h * .12)), "6-4",
               font=face(F_SANS_BOLD, 13), fill=CRIMSON)
 
 
 def icon_cricket(draw, x, y, w, h):
+    # Derby-day football
     _bg(draw, x, y, w, h, LEAF)
-    draw.line([x + int(w * .30), y + int(h * .14),
-               x + int(w * .52), y + int(h * .62)], fill=SAND, width=8 * SCALE)
-    draw.ellipse([x + int(w * .62), y + int(h * .44),
-                  x + int(w * .76), y + int(h * .68)], fill=CRIMSON,
-                 outline=WHITE, width=2 * SCALE)
-    draw.text((x + int(w * .08), y + int(h * .58)), "RAHUL VC",
+    draw.ellipse([x + int(w * .30), y + int(h * .14),
+                  x + int(w * .58), y + int(h * .72)], fill=WHITE,
+                 outline=BLACK, width=2 * SCALE)
+    cx, cy = x + int(w * .44), y + int(h * .43)
+    draw.polygon([(cx - int(w * .05), cy - int(h * .08)),
+                  (cx + int(w * .05), cy - int(h * .08)),
+                  (cx + int(w * .07), cy + int(h * .04)),
+                  (cx, cy + int(h * .10)),
+                  (cx - int(w * .07), cy + int(h * .04))], fill=BLACK)
+    draw.text((x + int(w * .62), y + int(h * .30)), "DERBY DAY",
               font=face(F_SANS_BOLD, 11), fill=WHITE)
 
 
 def icon_basket(draw, x, y, w, h):
-    _bg(draw, x, y, w, h, RUST)
-    draw.rectangle([x + int(w * .58), y + int(h * .14),
-                    x + int(w * .88), y + int(h * .40)], fill=WHITE,
-                   outline=BLACK, width=2 * SCALE)
-    draw.ellipse([x + int(w * .64), y + int(h * .40),
-                  x + int(w * .82), y + int(h * .50)], outline=BLACK,
-                 width=3 * SCALE)
-    draw.ellipse([x + int(w * .14), y + int(h * .34),
-                  x + int(w * .36), y + int(h * .66)], fill=AMBER,
-                 outline=BLACK, width=2 * SCALE)
-    draw.text((x + int(w * .44), y + int(h * .60)), "AUS v NZ",
-              font=face(F_SANS_BOLD, 11), fill=WHITE)
+    # American football for the NFL Sunday strip
+    _bg(draw, x, y, w, h, MIDNIGHT)
+    draw.ellipse([x + int(w * .16), y + int(h * .22),
+                  x + int(w * .62), y + int(h * .66)], fill=RUST,
+                 outline=WHITE, width=2 * SCALE)
+    for i in range(4):
+        lx = x + int(w * (.32 + .05 * i))
+        draw.line([lx, y + int(h * .38), lx, y + int(h * .50)],
+                  fill=WHITE, width=2 * SCALE)
+    draw.text((x + int(w * .68), y + int(h * .30)), "NFL",
+              font=face(F_SANS_BOLD, 13), fill=WHITE)
 
 
 # ----------------------------------------------------------------- copy
 LEAD = {
     "kicker": "STRAIT OF HORMUZ - GULF CRISIS",
-    "head": "FIVE TANKERS BURN IN HORMUZ; RIYADH UNDER FIRE",
-    "sub": "Iran says five tankers exploded during ship-to-ship "
-           "transfers on banned routes, as Houthi missiles hit "
-           "Saudi targets for a third night.",
-    "source": "AFP / AP / UKMTO",
+    "head": "HORMUZ ON EDGE: TANKER HIT, RIYADH TOWER STRUCK",
+    "sub": "A tanker was struck off the UAE on Sunday as Iran "
+           "claimed two mine strikes in the strait and a Houthi "
+           "drone hit a Riyadh tower.",
+    "source": "UKMTO / Gulf News / AP",
     "bullets": [
-        "UKMTO: 4 tanker incidents Fri-Sat off UAE; 3 crew evacuated",
-        "Farasan port pier hit; Houthis threaten Aramco HQ tower",
-        "Doha talks fail to cool Gulf; Brent holds near $95",
+        "UKMTO: tanker hit by projectile Sunday; crew safe",
+        "Iran says two tankers hit mines Sunday; unverified",
+        "Coalition downs Houthi drones; Doha urges diplomacy",
     ],
 }
 
 RAIL = [
-    {"art": art_knesset, "place": "ISRAEL - DEADLINE DAY",
-     "head": "Eisenkot races midnight deadline",
-     "sub": "48 seats, needs 61; Knesset vote next", "source": "Al Jazeera"},
+    {"art": art_knesset, "place": "ISRAEL - GOVERNMENT",
+     "head": "Eisenkot tells Herzog: govt formed",
+     "sub": "47 seats + Arab backing; UTJ talks go on",
+     "source": "JPost / ToI"},
     {"art": art_mine, "place": "PAKISTAN - REKO DIQ",
      "head": "8 hostages killed at mine",
-     "sub": "1 Australian, 2 S. Africans; 1,000 evacuated",
-     "source": "AP / Reuters"},
+     "sub": "Fri-night raid; 1,000+ evacuated; Barrick halts work",
+     "source": "Dawn"},
     {"art": art_tunnel, "place": "CHINA - FUJIAN",
      "head": "26 killed in tunnel fire",
-     "sub": "Fri-night blaze; driver held",
-     "source": "CCTV / Xinhua"},
-    {"art": art_ukraine, "place": "UKRAINE - BLACKOUTS",
-     "head": "Power curbs after mass strikes",
-     "sub": "Drone hits Christmas-tree crowd, 5 hurt",
-     "source": "Ukrenergo / AP"},
+     "sub": "Fri-night blaze; 5 detained Sunday",
+     "source": "China Daily HK"},
+    {"art": art_ukraine, "place": "UKRAINE - STRIKES",
+     "head": "Sunday strikes hit energy grid",
+     "sub": "29 hurt Zaporizhzhia; 2 killed Kramatorsk",
+     "source": "Kyiv Post"},
 ]
 
 GRID = [
     {"art": art_courthouse, "place": "USA - TEXAS",
      "head": "Fort Hood gunman executed",
-     "sub": "Nidal Hasan, who killed 13 in 2009",
-     "source": "AP"},
+     "sub": "First US military execution since 1961",
+     "source": "CNN"},
     {"art": art_capitol, "place": "USA - WASHINGTON",
-     "head": "Trump defends foreign policy",
-     "sub": "Reagan Library speech; Iran curbs debated",
+     "head": "Shutdown talks grind on",
+     "sub": "Iran-war curbs debated; deadline Dec 11",
      "source": "AP"},
-    {"art": art_tents, "place": "GAZA - STORM",
-     "head": "Floods threaten Gaza tents",
-     "sub": "22,500 tents damaged; disease risk rises",
-     "source": "AP / UN"},
-    {"art": art_cyber, "place": "CYBER - AI ATTACKS",
-     "head": "AI breaches US agencies",
-     "sub": "FBI: hackers automate attacks with AI",
-     "source": "Reuters / FBI"},
-    {"art": art_quake, "place": "JAPAN - QUAKE",
-     "head": "5.7 quake injures 22",
-     "sub": "1am tremor shatters windows in Aichi",
-     "source": "JMA"},
-    {"art": art_india, "place": "INDIA - TIRUPATI",
-     "head": "Modi opens police meet",
-     "sub": "Canada trade pact reviewed in Tirupati",
-     "source": "PTI / ANI"},
-    {"art": art_satellite, "place": "CHINA - SPACE",
-     "head": "China tests satellite intercept",
-     "sub": "Orbital missile-defence trial reported",
+    {"art": art_tents, "place": "GAZA CITY - STRIKE",
+     "head": "Israel kills Hamas chief",
+     "sub": "Hamas chief Sabih killed; 6 dead, 2 children",
+     "source": "AP / NPR"},
+    {"art": art_cyber, "place": "UK - MI6 CLAIM",
+     "head": "UK spies: 600,000 Russians killed",
+     "sub": "MI6 chief claims 1.6M casualties",
+     "source": "CNN"},
+    {"art": art_mercosur, "place": "VENEZUELA - GUANARE",
+     "head": "Stones pelt Machado convoy",
+     "sub": "Journalists targeted; none hurt",
      "source": "Reuters"},
-    {"art": art_bali, "place": "INDONESIA - BALI",
-     "head": "$194B pitched in Bali",
-     "sub": "New Asia Forum opens project pipeline",
-     "source": "Jagran"},
-    {"art": art_vial, "place": "DR CONGO - EBOLA",
-     "head": "Ebola vaccine trial begins",
-     "sub": "First doses given; deaths pass 6,100",
-     "source": "UN / Africa CDC"},
-    {"art": art_flood, "place": "SOMALIA - FLOODS",
-     "head": "Cholera surges 60% in floods",
-     "sub": "El Nino waters deepen Somalia crisis",
-     "source": "PANA / WHO"},
-    {"art": art_mercosur, "place": "SOUTH AMERICA",
-     "head": "Lula breaks Mercosur rule",
-     "sub": "Brazil to strike own trade deals",
-     "source": "AP"},
+    {"art": art_india, "place": "INDIA - TIRUPATI",
+     "head": "Modi honours Ambedkar",
+     "sub": "Police chiefs' conclave ends Sunday",
+     "source": "Telegraph"},
+    {"art": art_satellite, "place": "CHINA - SPACE",
+     "head": "US admiral warns on China test",
+     "sub": "Sat: orbital test 'lifts veil' on space war",
+     "source": "Reuters"},
+    {"art": art_vial, "place": "G20 - MIAMI SUMMIT",
+     "head": "S. Africa shut out of G20",
+     "sub": "Only Nigeria + Kenya invited",
+     "source": "Daily Nation"},
+    {"art": art_flood, "place": "SUDAN - NYALA",
+     "head": "Army destroys supply plane",
+     "sub": "Cargo jet hit at Nyala airport Sunday",
+     "source": "Radio Dabanga"},
     {"art": art_shark, "place": "AUSTRALIA - NSW",
-     "head": "Swimmer missing: shark attack",
-     "sub": "Search at Handkerchief Beach, NSW",
-     "source": "SMH"},
+     "head": "Surfer killed by shark",
+     "sub": "Remains found at Narooma; beach closed",
+     "source": "Reuters"},
+    {"art": art_bali, "place": "BRITAIN - LONDON",
+     "head": "150 corgis parade in jumpers",
+     "sub": "Christmas stroll honours late Queen",
+     "source": "AP"},
+    {"art": art_quake, "place": "EAST CHINA SEA - SENKAKU",
+     "head": "China drives off Japanese boat",
+     "sub": "22nd Senkaku incursion this year",
+     "source": "Reuters"},
 ]
 
 SPORT = [
-    {"art": icon_f1, "head": "F1 finale: Hadjar on pole",
-     "sub": "Abu Dhabi, 58 laps; Antonelli P2",
+    {"art": icon_f1, "head": "F1: Verstappen wins finale",
+     "sub": "Piastri 2nd, Antonelli 3rd; Hadjar 8th — FIA",
      "source": "FIA"},
-    {"art": icon_chess, "head": "Chess Game 10: Gukesh must win",
-     "sub": "Trails Sindarov 3.5-5.5, Geneva",
+    {"art": icon_chess, "head": "Chess: Game 10 drawn",
+     "sub": "Sindarov leads Gukesh 6-4 — FIDE",
      "source": "FIDE"},
-    {"art": icon_cricket, "head": "Rahul named India ODI deputy",
-     "sub": "Vice-captain for Sri Lanka series",
-     "source": "BCCI"},
-    {"art": icon_basket, "head": "Oceania U15 final: AUS v NZ",
-     "sub": "Auckland decider, Asia Cup places",
-     "source": "FIBA"},
+    {"art": icon_cricket, "head": "Derby day: Spurs 1-1 Arsenal",
+     "sub": "Sunderland win 1-0 at Newcastle — PL",
+     "source": "PL"},
+    {"art": icon_basket, "head": "NFL: 49ers beat Giants 33-23",
+     "sub": "Bears roll; Texans-Steelers tonight — NFL",
+     "source": "NFL"},
 ]
 
 TICKER = [
-    "Waltz becomes press secretary Jan 1",
-    "Judge clears Kennedy Center closure",
-    "Trump issues 63 pardons",
-    "Henna wins UNESCO heritage tag",
-    "Japan eyes $18.8B household aid",
-    "Taiwan premier refuses 11th signing",
-    "German cyber losses top €100B",
-    "France deports academic Malm",
-    "Nepal confirms thousands more flood dead",
-    "Prabowo alleges kill plot by ex-police chief",
-    "Mexico probes Russia recruitment claims",
-    "Brazil B3 plans real stablecoin",
+    "Sudan Blue Nile: 50,000 displaced (Sat)",
+    "Ghana troops kill 3, recover 112 cattle",
+    "Brent $91.63 Fri; Aramco cuts Asia price",
+    "Gambia: Barrow wins 3rd term, 39% (IEC)",
+    "Mozambique advances Paris Club talks",
+    "Madagascar warrant for Rajoelina",
+    "US Embassy warns MS-13 attacks, Guatemala",
+    "PL Sat: Brentford 1-1 City; Forest 0-0",
+    "NFL SNF: Texans at Steelers tonight",
+    "Lebanon: Aoun warns on escalation (Reuters)",
+    "Gaza storm floods 103,630 tents — Anadolu",
+    "US probes F-16 loss as friendly fire (CNN)",
 ]
 
 
@@ -842,7 +908,7 @@ def render(path_out):
     # ticker 956-1016
     d.rectangle([M, 956 * SCALE, M + W, 1016 * SCALE], fill=BLACK)
     d.text((M + 8 * SCALE, 961 * SCALE),
-           "ALSO ON SUNDAY 6 DECEMBER 2026 — DATE-CHECKED: ALL 36 STORIES DATED 6 DEC",
+           "ALSO ON SUNDAY 6 DECEMBER 2026 — DATE-CHECKED: 36 STORIES DATED 6 DEC (ANY TIME ZONE); FRI-NIGHT ITEMS LABELLED",
            font=face(F_SANS_BOLD, 10), fill=AMBER)
     tw2 = W // 4
     for i, t in enumerate(TICKER):
